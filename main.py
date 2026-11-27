@@ -5,9 +5,11 @@ Reads line.txt and writes its contents to entry.txt in the output directory.
 Determinism: same input always produces identical output bytes.
 """
 import os
+from pathlib import Path
 
-# Read the entry line from the source file
-with open("line.txt", "rb") as f:
+# Resolve line.txt relative to this script's own location
+_line_path = Path(__file__).resolve().parent / "line.txt"
+with open(_line_path, "rb") as f:
     content = f.read()
 
 # Determine output directory from environment, default to /output
